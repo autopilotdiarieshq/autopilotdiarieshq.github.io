@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup Checklist</title>
+<meta name="description" content="The free checklist behind Autopilot Diaries: how the AI-run Shorts channel is set up, step by step.">
+<style>
+  :root { --bg:#0B0F14; --card:#121821; --line:#1E2733; --text:#F4F7FA; --muted:#8A94A6; --lime:#C6FF3D; --cyan:#3DE0FF; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:36px 16px 64px; }
+  a { color:var(--cyan); }
+  .back { font-size:14px; text-decoration:none; }
+  h1 { font-size:30px; letter-spacing:-.02em; margin:14px 0 6px; line-height:1.2; }
+  .lede { color:var(--muted); margin:0 0 22px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin:0 0 14px; }
+  h2 { font-size:18px; margin:0 0 10px; }
+  h2 .n { color:var(--lime); margin-right:8px; }
+  ul { list-style:none; padding:0; margin:0; }
+  li { position:relative; padding:6px 0 6px 30px; border-top:1px solid var(--line); }
+  li:first-child { border-top:0; }
+  li input { position:absolute; left:0; top:10px; width:18px; height:18px; accent-color:var(--lime); }
+  li label { cursor:pointer; }
+  li small { display:block; color:var(--muted); }
+  .warn { border-color:rgba(198,255,61,.4); }
+  .foot { color:var(--muted); font-size:13px; margin-top:26px; }
+  @media print { body { background:#fff; color:#000; } section { border-color:#ccc; background:#fff; } .back { display:none; } }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← Autopilot Diaries</a>
+  <h1>The setup checklist</h1>
+  <p class="lede">This is how our AI-run Shorts channel is put together, in the order we built it. Tick things off as you go
+    (your ticks are kept in this browser only). It's free. It isn't a promise that you'll earn anything: we're
+    showing our own numbers as they happen, and so far most of them are small.</p>
+
+  <section class="warn">
+    <h2><span class="n">0</span>Ground rules first</h2>
+    <ul>
+      <li><input type="checkbox" id="c0a"><label for="c0a">Spend £0 until something earns <small>Free tiers only. Upgrade only out of money already made.</small></label></li>
+      <li><input type="checkbox" id="c0b"><label for="c0b">Pick a niche you can fact-check <small>Ours is space and science. Every claim gets checked against a source before posting.</small></label></li>
+      <li><input type="checkbox" id="c0c"><label for="c0c">Label AI content and keep a human review step <small>A person approves every video before it posts.</small></label></li>
+      <li><input type="checkbox" id="c0d"><label for="c0d">No bought views, followers or reviews</label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">1</span>Accounts</h2>
+    <ul>
+      <li><input type="checkbox" id="c1a"><label for="c1a">One hub email for the business <small>Use plus-addresses (name+youtube@…) so every sign-up lands in one inbox.</small></label></li>
+      <li><input type="checkbox" id="c1b"><label for="c1b">A password manager generates and stores every password</label></li>
+      <li><input type="checkbox" id="c1c"><label for="c1c">YouTube, Instagram and TikTok accounts under the same name and handle</label></li>
+      <li><input type="checkbox" id="c1d"><label for="c1d">Turn on each platform's AI-content label</label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>Research before making anything</h2>
+    <ul>
+      <li><input type="checkbox" id="c2a"><label for="c2a">Study about 20 top Shorts in your niche <small>Measure length, cut rate, hook wording and colours. Copy patterns, never content.</small></label></li>
+      <li><input type="checkbox" id="c2b"><label for="c2b">Write the findings into one "playbook" file the AI reads every time</label></li>
+      <li><input type="checkbox" id="c2c"><label for="c2c">Check what small channels really get <small>Look at median views, not the one viral outlier.</small></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>The writing step (two AI roles)</h2>
+    <ul>
+      <li><input type="checkbox" id="c3a"><label for="c3a">A writer agent drafts the whole batch in one call <small>One call for many videos keeps usage low.</small></label></li>
+      <li><input type="checkbox" id="c3b"><label for="c3b">A separate checker agent fact-checks with web search <small>It must look things up, not trust memory. It sends weak scripts back once.</small></label></li>
+      <li><input type="checkbox" id="c3c"><label for="c3c">Cap every loop <small>For example, at most 2 rounds of fixes, then drop the idea and replace it.</small></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>Making the video</h2>
+    <ul>
+      <li><input type="checkbox" id="c4a"><label for="c4a">Render with code (Python + ffmpeg), not a paid editor</label></li>
+      <li><input type="checkbox" id="c4b"><label for="c4b">Use only footage you're allowed to use <small>For us: NASA public-domain imagery, our own art and our own music.</small></label></li>
+      <li><input type="checkbox" id="c4c"><label for="c4c">Check frames automatically <small>Pull stills from every render and check for cut-off text or empty frames.</small></label></li>
+      <li><input type="checkbox" id="c4d"><label for="c4d">If AI voices sound robotic, drop the voice <small>We tested 10+ and binned them all. Our visual formats have no narration.</small></label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>Review and posting</h2>
+    <ul>
+      <li><input type="checkbox" id="c5a"><label for="c5a">A review page where you approve or reject each video</label></li>
+      <li><input type="checkbox" id="c5b"><label for="c5b">Post through official APIs or a scheduler, at fixed times</label></li>
+      <li><input type="checkbox" id="c5c"><label for="c5c">Respect platform limits <small>For example, no more than 2 YouTube uploads a day.</small></label></li>
+      <li><input type="checkbox" id="c5d"><label for="c5d">Background jobs run the schedule, so nothing depends on you remembering</label></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">6</span>Measure and decide</h2>
+    <ul>
+      <li><input type="checkbox" id="c6a"><label for="c6a">Log views per video at about 48 hours</label></li>
+      <li><input type="checkbox" id="c6b"><label for="c6b">Feed the numbers back into the playbook</label></li>
+      <li><input type="checkbox" id="c6c"><label for="c6c">Set a dated gate <small>"If the median isn't above X by date Y, change format", then stick to it.</small></label></li>
+      <li><input type="checkbox" id="c6d"><label for="c6d">Add income that doesn't depend on views <small>Disclosed affiliate links for gear you'd really use, and your own products.</small></label></li>
+    </ul>
+  </section>
+
+  <p class="foot">Made by Autopilot Diaries. Our results are our own and aren't typical or guaranteed. No affiliate links on this page.</p>
+</main>
+<script>
+  // Remember ticks in this browser only.
+  document.querySelectorAll('input[type=checkbox]').forEach(function (box) {
+    try { box.checked = localStorage.getItem('ad-' + box.id) === '1'; } catch (e) {}
+    box.addEventListener('change', function () {
+      try { localStorage.setItem('ad-' + box.id, box.checked ? '1' : '0'); } catch (e) {}
+    });
+  });
+</script>
+</body>
+</html>
