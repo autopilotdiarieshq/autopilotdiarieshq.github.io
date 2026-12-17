@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHECK: the writer + checker prompts | Autopilot Diaries</title>
+<meta name="description" content="The two prompts from the video: one AI writes, a second AI checks every claim against a real source.">
+<style>
+  :root { --bg:#0B0F14; --card:#121821; --line:#1E2733; --text:#F4F7FA; --muted:#8A94A6; --lime:#C6FF3D; --cyan:#3DE0FF; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         background-image: radial-gradient(circle at 50% -10%, rgba(61,224,255,.14), transparent 55%); min-height:100vh; }
+  main { max-width:640px; margin:0 auto; padding:28px 16px 56px; }
+  a { color:var(--cyan); }
+  a.back { text-decoration:none; color:var(--muted); font-size:14px; }
+  h1 { font-size:28px; letter-spacing:-.02em; margin:14px 0 6px; }
+  .lede { color:var(--muted); margin:0 0 24px; }
+  h2 { font-size:19px; margin:30px 0 8px; }
+  .n { display:inline-grid; place-items:center; width:26px; height:26px; border-radius:8px; background:var(--lime); color:var(--bg);
+       font-size:14px; font-weight:900; margin-right:10px; vertical-align:2px; }
+  .box { position:relative; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; }
+  pre { margin:0; white-space:pre-wrap; word-wrap:break-word; font:13.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color:#DDE6F0; }
+  button.copy { position:absolute; top:10px; right:10px; background:var(--bg); color:var(--lime); border:1px solid var(--line);
+                border-radius:8px; padding:5px 10px; font-weight:700; font-size:12px; cursor:pointer; }
+  ul { padding-left:20px; } li { margin:6px 0; }
+  .ad { background:var(--card); border:1px dashed var(--line); border-radius:14px; padding:14px 16px; margin-top:30px; }
+  .tagad { display:inline-block; font-size:11px; font-weight:800; color:var(--bg); background:var(--muted); border-radius:99px; padding:2px 8px; margin-right:6px; }
+  .note { color:var(--muted); font-size:13px; border-top:1px solid var(--line); margin-top:30px; padding-top:16px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← Autopilot Diaries</a>
+  <h1>CHECK: the writer + checker prompts</h1>
+  <p class="lede">You commented CHECK, so here are both prompts from the video. They're trimmed-down versions of the ones our
+    own pipeline runs before any video goes out. Paste them into any AI chat (two separate chats work best), or use them as
+    agent prompts.</p>
+
+  <h2><span class="n">1</span>The writer</h2>
+  <div class="box"><button class="copy" data-for="p1">Copy</button><pre id="p1">You are the Writer. Write a first draft of: [WHAT YOU NEED, e.g. a 60-second script about X].
+
+Rules:
+- Every fact, number, name or date goes on its own line or is clearly marked, so it can be checked.
+- After the draft, add a list called CLAIMS: every factual claim you made, one per line, plus where you think it comes from.
+- If you are not sure about something, say "UNSURE" next to it rather than guessing.
+- Do not add facts just to sound impressive. Fewer, true claims beat more, shaky ones.
+
+If I send you a CHECKER REPORT, fix only what it flags, keep everything else the same, and return the full new draft plus the updated CLAIMS list.</pre></div>
+
+  <h2><span class="n">2</span>The checker</h2>
+  <div class="box"><button class="copy" data-for="p2">Copy</button><pre id="p2">You are the Checker. You did not write this draft and you have one job: find every factual claim and check it against a real source.
+
+For each claim in the draft (not just the CLAIMS list: read every line):
+1. Search for it. Prefer primary sources (the official site, the paper, the agency, the company's own page).
+2. Mark it PASS (source agrees), FIX (wrong or out of date: give the correct version) or CUT (can't be verified).
+3. Give the source link for every PASS and FIX.
+
+Also flag: promises the draft makes but never pays off, numbers without a date, and anything that sounds more certain than the source.
+
+Reply with a CHECKER REPORT: the list of claims with PASS/FIX/CUT and links, then one verdict: APPROVE (all PASS) or SEND BACK.
+Never rewrite the draft yourself. Never approve a claim you couldn't find a source for.</pre></div>
+
+  <h2><span class="n">3</span>The loop (and step 4)</h2>
+  <ul>
+    <li>Paste the writer's draft into the checker. If it says SEND BACK, paste the report into the writer.</li>
+    <li><b>Cap it at two rounds.</b> If it still fails after two, a human decides: fix it by hand or drop it. Otherwise they argue forever.</li>
+    <li><b>Step 4: a human signs off.</b> The checker cuts down mistakes; it doesn't make them impossible. Read the final version yourself before it goes anywhere.</li>
+  </ul>
+
+  <!-- Affiliate slot: only for tools we really use, always labelled. Empty until a programme is joined (see docs/AFFILIATES.md). -->
+
+  <p class="note">
+    We use Claude (made by Anthropic) for these steps, but the prompts work with any capable AI chat. Autopilot Diaries is
+    not affiliated with or endorsed by Anthropic. There are no affiliate links on this page; if we add any, they'll be
+    labelled "affiliate" and only for tools we actually use. AI can still be wrong after checking: always read it yourself.
+  </p>
+</main>
+<script>
+  document.querySelectorAll('button.copy').forEach(b => b.addEventListener('click', () => {
+    navigator.clipboard.writeText(document.getElementById(b.dataset.for).innerText).then(() => {
+      b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500);
+    });
+  }));
+</script>
+</body>
+</html>

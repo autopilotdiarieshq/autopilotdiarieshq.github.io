@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEMPLATE: my CLAUDE.md template | Autopilot Diaries</title>
+<meta name="description" content="A copy-paste CLAUDE.md template so Claude Code remembers how your project works.">
+<style>
+  :root { --bg:#0B0F14; --card:#121821; --line:#1E2733; --text:#F4F7FA; --muted:#8A94A6; --lime:#C6FF3D; --cyan:#3DE0FF; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         background-image: radial-gradient(circle at 50% -10%, rgba(61,224,255,.14), transparent 55%); min-height:100vh; }
+  main { max-width:640px; margin:0 auto; padding:28px 16px 56px; }
+  a { color:var(--cyan); }
+  a.back { text-decoration:none; color:var(--muted); font-size:14px; }
+  h1 { font-size:28px; letter-spacing:-.02em; margin:14px 0 6px; }
+  .lede { color:var(--muted); margin:0 0 24px; }
+  h2 { font-size:19px; margin:30px 0 8px; }
+  .n { display:inline-grid; place-items:center; width:26px; height:26px; border-radius:8px; background:var(--lime); color:var(--bg);
+       font-size:14px; font-weight:900; margin-right:10px; vertical-align:2px; }
+  .box { position:relative; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; }
+  pre { margin:0; white-space:pre-wrap; word-wrap:break-word; font:13.5px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color:#DDE6F0; }
+  button.copy { position:absolute; top:10px; right:10px; background:var(--bg); color:var(--lime); border:1px solid var(--line);
+                border-radius:8px; padding:5px 10px; font-weight:700; font-size:12px; cursor:pointer; }
+  code { font-family:ui-monospace, Menlo, monospace; color:var(--lime); }
+  ul { padding-left:20px; } li { margin:6px 0; }
+  .ad { background:var(--card); border:1px dashed var(--line); border-radius:14px; padding:14px 16px; margin-top:30px; }
+  .tagad { display:inline-block; font-size:11px; font-weight:800; color:var(--bg); background:var(--muted); border-radius:99px; padding:2px 8px; margin-right:6px; }
+  .note { color:var(--muted); font-size:13px; border-top:1px solid var(--line); margin-top:30px; padding-top:16px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← Autopilot Diaries</a>
+  <h1>TEMPLATE: my CLAUDE.md template</h1>
+  <p class="lede">You commented TEMPLATE, so here it is. Save it as <b>CLAUDE.md</b> in your project folder and fill in the
+    brackets. It has the same shape as the ones running our three small businesses.</p>
+
+  <h2><span class="n">1</span>The template</h2>
+  <div class="box"><button class="copy" data-for="p1">Copy</button><pre id="p1"># [Project name]
+
+One or two lines: what this project is and who it's for.
+
+## Commands
+- Run: `[command]`
+- Test: `[command]`
+- Build / deploy: `[command]`
+
+## Map
+| Path | What |
+|---|---|
+| `[folder]/` | [what lives here] |
+
+## Rules
+- [Things Claude must always do, e.g. "run the tests before saying it's done"]
+- [Things Claude must never do, e.g. "never edit files in vendor/", "never print secrets"]
+- [Style: language, formatting, naming]
+
+## Mistakes it keeps making (add one every time it slips)
+- [e.g. "uses npm, this project uses pnpm"]
+
+## Status
+Where things are up to and what's next lives in `docs/HANDOVER.md`: read it first.</pre></div>
+
+  <h2><span class="n">2</span>How to use it</h2>
+  <ul>
+    <li><b>Fastest start:</b> type <code>/init</code> in Claude Code and it drafts one from your project. Then trim it to this shape.</li>
+    <li><b>Keep it short.</b> Claude reads it every session; a long essay buries the rules that matter.</li>
+    <li><b>Go global:</b> a CLAUDE.md in <code>~/.claude/</code> applies to every project (your personal preferences).</li>
+    <li><b>Grow the "mistakes" list.</b> Every time Claude slips, add one line so it doesn't happen again.</li>
+    <li><b>One file per project.</b> That's how we keep three businesses from mixing each other up.</li>
+  </ul>
+
+  <!-- Affiliate slot: only for tools we really use, always labelled. Empty until a programme is joined (see docs/AFFILIATES.md). -->
+
+  <p class="note">
+    Claude Code is made by Anthropic. Autopilot Diaries is not affiliated with or endorsed by Anthropic. There are no
+    affiliate links on this page; if we add any, they'll be labelled "affiliate" and only for tools we actually use.
+  </p>
+</main>
+<script>
+  document.querySelectorAll('button.copy').forEach(b => b.addEventListener('click', () => {
+    navigator.clipboard.writeText(document.getElementById(b.dataset.for).innerText).then(() => {
+      b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500);
+    });
+  }));
+</script>
+</body>
+</html>
