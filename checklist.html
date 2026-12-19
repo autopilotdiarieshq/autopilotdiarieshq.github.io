@@ -25,10 +25,18 @@
   li small { display:block; color:var(--muted); }
   .warn { border-color:rgba(198,255,61,.4); }
   .foot { color:var(--muted); font-size:13px; margin-top:26px; }
+  .gate { border-color:rgba(61,224,255,.45); }
+  .gate input[type=email] { width:100%; padding:12px 14px; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--text); font-size:16px; margin:6px 0 10px; }
+  .gate .opt { display:flex; gap:10px; align-items:flex-start; font-size:14px; color:var(--muted); margin:0 0 12px; }
+  .gate .opt input { width:18px; height:18px; margin-top:3px; accent-color:var(--lime); flex:none; }
+  .gate button { background:var(--lime); color:#0B0F14; border:0; border-radius:10px; padding:12px 18px; font-weight:700; font-size:16px; cursor:pointer; }
+  .gate small { display:block; color:var(--muted); margin-top:10px; font-size:12px; }
+  .locked #content { display:none; }
+  body:not(.locked) .gate { display:none; }
   @media print { body { background:#fff; color:#000; } section { border-color:#ccc; background:#fff; } .back { display:none; } }
 </style>
 </head>
-<body>
+<body class="locked">
 <main>
   <a class="back" href="index.html">← Autopilot Diaries</a>
   <h1>The setup checklist</h1>
@@ -36,6 +44,19 @@
     (your ticks are kept in this browser only). It's free. It isn't a promise that you'll earn anything: we're
     showing our own numbers as they happen, and so far most of them are small.</p>
 
+  <section class="gate" id="gate">
+    <h2>Get the checklist</h2>
+    <form id="gate-form">
+      <label for="gate-email">Your email</label>
+      <input type="email" id="gate-email" name="email_address" required autocomplete="email" placeholder="you@example.com">
+      <label class="opt"><input type="checkbox" id="gate-tips" name="fields[weekly_tips]" value="yes">
+        <span>Send me one Claude Code tip a week. (Optional. Unsubscribe any time.)</span></label>
+      <button type="submit">Show me the checklist</button>
+      <small>We only email you weekly tips if you tick the box. We don't sell or share your email. Emails are handled by Kit.</small>
+    </form>
+  </section>
+
+  <div id="content">
   <section class="warn">
     <h2><span class="n">0</span>Ground rules first</h2>
     <ul>
@@ -104,11 +125,34 @@
     </ul>
   </section>
 
+  </div>
+
   <p class="foot">Made by Autopilot Diaries. Our results are our own and aren't typical or guaranteed. No affiliate links on this page.</p>
 </main>
 <script>
+  // Email gate. Set KIT_FORM_ID once the Kit form exists (Kit > Grow > Landing pages & forms > the form's id).
+  // Until then the form just unlocks the page and sends nothing.
+  var KIT_FORM_ID = '10356133';
+  try { if (localStorage.getItem('ad-unlocked') === '1') document.body.classList.remove('locked'); } catch (e) {}
+  function unlock() {
+    document.body.classList.remove('locked');
+    try { localStorage.setItem('ad-unlocked', '1'); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+  document.getElementById('gate-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var email = document.getElementById('gate-email').value.trim();
+    if (!email) return;
+    if (KIT_FORM_ID) {
+      var data = new FormData();
+      data.append('email_address', email);
+      data.append('fields[weekly_tips]', document.getElementById('gate-tips').checked ? 'yes' : 'no');
+      fetch('https://app.kit.com/forms/' + KIT_FORM_ID + '/subscriptions', { method: 'POST', body: data, mode: 'no-cors' })
+        .catch(function () {}).finally(unlock);
+    } else { unlock(); }
+  });
   // Remember ticks in this browser only.
-  document.querySelectorAll('input[type=checkbox]').forEach(function (box) {
+  document.querySelectorAll('#content input[type=checkbox]').forEach(function (box) {
     try { box.checked = localStorage.getItem('ad-' + box.id) === '1'; } catch (e) {}
     box.addEventListener('change', function () {
       try { localStorage.setItem('ad-' + box.id, box.checked ? '1' : '0'); } catch (e) {}
