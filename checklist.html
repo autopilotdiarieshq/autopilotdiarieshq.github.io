@@ -132,7 +132,8 @@
 <script>
   // Email gate. Set KIT_FORM_ID once the Kit form exists (Kit > Grow > Landing pages & forms > the form's id).
   // Until then the form just unlocks the page and sends nothing.
-  var KIT_FORM_ID = '10356133';
+  var KIT_FORM_ID = '10356133';      // checklist only
+  var KIT_TIPS_FORM_ID = '10356147'; // weekly tips (tagged weekly-tips)
   try { if (localStorage.getItem('ad-unlocked') === '1') document.body.classList.remove('locked'); } catch (e) {}
   function unlock() {
     document.body.classList.remove('locked');
@@ -143,13 +144,15 @@
     ev.preventDefault();
     var email = document.getElementById('gate-email').value.trim();
     if (!email) return;
-    if (KIT_FORM_ID) {
+    var tips = document.getElementById('gate-tips').checked;
+    function sub(id) {
       var data = new FormData();
       data.append('email_address', email);
-      data.append('fields[weekly_tips]', document.getElementById('gate-tips').checked ? 'yes' : 'no');
-      fetch('https://app.kit.com/forms/' + KIT_FORM_ID + '/subscriptions', { method: 'POST', body: data, mode: 'no-cors' })
-        .catch(function () {}).finally(unlock);
-    } else { unlock(); }
+      data.append('fields[weekly_tips]', tips ? 'yes' : 'no');
+      return fetch('https://app.kit.com/forms/' + id + '/subscriptions', { method: 'POST', body: data, mode: 'no-cors' }).catch(function () {});
+    }
+    // Ticked: the Weekly tips form (a Kit rule tags it weekly-tips). Unticked: the checklist-only form.
+    sub(tips ? KIT_TIPS_FORM_ID : KIT_FORM_ID).finally(unlock);
   });
   // Remember ticks in this browser only.
   document.querySelectorAll('#content input[type=checkbox]').forEach(function (box) {
